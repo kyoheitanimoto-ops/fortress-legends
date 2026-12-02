@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101827"><title>FORTRESS LEGENDS Prototype</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#fff;font-family:system-ui,-apple-system,sans-serif}main{max-width:980px;margin:auto;padding:12px}h1{font-size:18px;margin:4px 0 10px}canvas{width:100%;aspect-ratio:16/9;background:#1c3042;border:2px solid #6c879e;border-radius:12px;display:block}#hud{display:flex;justify-content:space-between;gap:8px;margin:10px 0;font-weight:700}#units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{touch-action:manipulation;border:0;border-radius:12px;background:#285b80;color:white;padding:13px 6px;font-size:14px;font-weight:700}button:disabled{opacity:.4}#next{background:#28724f;margin-top:10px;width:100%;display:none}#stage{margin:4px 0 8px;font-weight:700;color:#e8d59b}#matchup{margin:10px 0;padding:10px;border:1px solid #6c879e;border-radius:10px;background:#203347;text-align:center;font-size:13px;line-height:1.7}#matchup strong{color:#e8d59b}#matchup .matchrow{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);align-items:center;gap:3px;margin-top:6px}#matchup .matchrow span{min-width:0;background:#30475a;border-radius:6px;padding:7px 2px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap}#matchup .matchrow b{color:#a6e4bb;font-size:11px;white-space:nowrap}#reset{background:#495364;margin-top:10px;width:100%}#status{min-height:22px;text-align:center;color:#e8d59b;font-weight:bold}small{color:#b8c8d8}</style><main><h1>FORTRESS LEGENDS <small>｜試作版 2.1.5</small></h1><div id="stage">STAGE 1 / 3</div><div id="hud"><span id="hp">自軍 500 / 500</span><span id="mana">マナ 40 / 100</span><span id="enemy">敵軍 500 / 500</span><span id="enemyMana">敵マナ 40 / 100</span></div><canvas id="game" width="960" height="540" aria-label="拠点攻防ゲーム"></canvas><p id="status">敵の猛攻を防ぎ、拠点の防衛砲を突破しよう！</p><div id="matchup"><strong>兵種相性｜左が有利（攻撃1.5倍）</strong><div class="matchrow"><span>🛡️ ガーディアン</span><b>有利 ➜</b><span>🏹 レンジャー</span></div><div class="matchrow"><span>🏹 レンジャー</span><b>有利 ➜</b><span>⚙️ ゴーレム</span></div><div class="matchrow"><span>⚙️ ゴーレム</span><b>有利 ➜</b><span>🛡️ ガーディアン</span></div></div><div id="units"><button data-type="guard">🛡️ ガーディアン<br>20 マナ</button><button data-type="ranger">🏹 レンジャー<br>30 マナ</button><button data-type="golem">⚙️ ゴーレム<br>55 マナ</button></div><button id="next">次のステージへ進む</button><button id="reset">このステージをやり直す</button><p><small>iPhoneのSafariでプレイできます。横向き推奨。素材はCanvas図形で描画しています。</small></p></main><script>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101827"><title>FORTRESS LEGENDS Prototype</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#fff;font-family:system-ui,-apple-system,sans-serif}main{max-width:980px;margin:auto;padding:12px}h1{font-size:18px;margin:4px 0 10px}canvas{width:100%;aspect-ratio:16/9;background:#1c3042;border:2px solid #6c879e;border-radius:12px;display:block}#hud{display:flex;justify-content:space-between;gap:8px;margin:10px 0;font-weight:700}#units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{touch-action:manipulation;border:0;border-radius:12px;background:#285b80;color:white;padding:13px 6px;font-size:14px;font-weight:700}button:disabled{opacity:.4}#next{background:#28724f;margin-top:10px;width:100%;display:none}#stage{margin:4px 0 8px;font-weight:700;color:#e8d59b}#matchup{margin:10px 0;padding:10px;border:1px solid #6c879e;border-radius:10px;background:#203347;text-align:center;font-size:13px;line-height:1.7}#matchup strong{color:#e8d59b}#matchup .matchrow{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);align-items:center;gap:3px;margin-top:6px}#matchup .matchrow span{min-width:0;background:#30475a;border-radius:6px;padding:7px 2px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap}#matchup .matchrow b{color:#a6e4bb;font-size:11px;white-space:nowrap}#reset{background:#495364;margin-top:10px;width:100%}#status{min-height:22px;text-align:center;color:#e8d59b;font-weight:bold}small{color:#b8c8d8}</style><main><h1>FORTRESS LEGENDS <small>｜試作版 2.2.0</small></h1><div id="stage">STAGE 1 / 5</div><div id="hud"><span id="hp">自軍 500 / 500</span><span id="mana">マナ 40 / 100</span><span id="enemy">敵軍 500 / 500</span><span id="enemyMana">敵マナ 40 / 100</span></div><canvas id="game" width="960" height="540" aria-label="拠点攻防ゲーム"></canvas><p id="status">敵の猛攻を防ぎ、拠点の防衛砲を突破しよう！</p><div id="matchup"><strong>兵種相性｜左が有利（攻撃1.5倍）</strong><div class="matchrow"><span>🛡️ ガーディアン</span><b>有利 ➜</b><span>🏹 レンジャー</span></div><div class="matchrow"><span>🏹 レンジャー</span><b>有利 ➜</b><span>⚙️ ゴーレム</span></div><div class="matchrow"><span>⚙️ ゴーレム</span><b>有利 ➜</b><span>🛡️ ガーディアン</span></div></div><div id="units"><button data-type="guard">🛡️ ガーディアン<br>20 マナ</button><button data-type="ranger">🏹 レンジャー<br>30 マナ</button><button data-type="golem">⚙️ ゴーレム<br>55 マナ</button></div><button id="next">次のステージへ進む</button><button id="reset">このステージをやり直す</button><p><small>iPhoneのSafariでプレイできます。横向き推奨。素材はCanvas図形で描画しています。</small></p></main><script>
 (()=>{'use strict';
 const c=document.getElementById('game'),ctx=c.getContext('2d'),status=document.getElementById('status'),hpEl=document.getElementById('hp'),manaEl=document.getElementById('mana'),enemyEl=document.getElementById('enemy'),enemyManaEl=document.getElementById('enemyMana');
 const stats={
@@ -11,8 +11,8 @@ for(const [alias,type,color] of [['foe','guard','#ef7887'],['archer','ranger','#
 const counter={guard:'ranger',ranger:'golem',golem:'guard'};
 let units,mana,enemyMana,home,fort,elapsed,spawnTimer,ended,last,wave,turretTimer,cpuSummonCount,stage=1,unlockedStage=1;
 const stageEl=document.getElementById('stage'),nextBtn=document.getElementById('next');
-try{unlockedStage=Math.max(1,Math.min(3,Number(localStorage.getItem('fortressLegendsUnlockedStage'))||1))}catch(e){}
-function reset(){nextBtn.style.display='none';stageEl.textContent='STAGE '+stage+' / 3';cpuSummonCount=0;units=[];mana=40;enemyMana=40;home=500;fort=500;elapsed=0;spawnTimer=1.5;turretTimer=1.8;ended=false;wave=1;last=performance.now();status.textContent='STAGE '+stage+'：両軍同じマナと兵種性能で対戦！'}
+try{unlockedStage=Math.max(1,Math.min(5,Number(localStorage.getItem('fortressLegendsUnlockedStage'))||1))}catch(e){}
+function reset(){nextBtn.style.display='none';stageEl.textContent='STAGE '+stage+' / 5';cpuSummonCount=0;units=[];mana=40;enemyMana=40;home=500;fort=500;elapsed=0;spawnTimer=1.5;turretTimer=1.8;ended=false;wave=1;last=performance.now();status.textContent='STAGE '+stage+'：両軍同じマナと兵種性能で対戦！'}
 function summon(type,team){if(ended)return false;const d=defs[type];
 if(team===1){if(mana<d.cost)return false;mana-=d.cost}else{if(enemyMana<d.cost)return false;enemyMana-=d.cost;cpuSummonCount++}
 units.push({type,team,x:team===1?112:848,hp:d.hp,max:d.hp,damage:d.damage,attackTimer:0,id:Math.random()});return true}
@@ -26,10 +26,25 @@ let choice='foe';
 choice=cpuSummonCount%2===0?'foe':'archer';
 // Stage 1 and 2: enemy uses only guardians and rangers; golems begin at stage 3.
 // Stage 3 reacts to the player's composition, but keeps a basic mixed formation.
+if(stage===2){
+choice=count.golem>count.ranger?'archer':count.ranger>count.golem?'foe':cpuSummonCount%2===0?'foe':'archer';
+if(enemyMana<defs[choice].cost)return null;
+}
 if(stage===3){
 if(cpuSummonCount%4===3){if(enemyMana<defs.brute.cost)return null;choice='brute';}
-else if(count.golem>count.guard&&enemyMana>=defs.archer.cost)choice='archer';
+else if(count.golem>count.guard&&count.golem>=count.ranger){if(enemyMana<defs.archer.cost)return null;choice='archer';}
 else if(count.ranger>count.golem)choice='foe';
+}
+if(stage===4||stage===5){
+const own={guard:0,ranger:0,golem:0};
+for(const u of enemies)own[defs[u.type].kind]++;
+if(cpuSummonCount%4===3)choice='brute';
+else if(own.guard+own.golem===0)choice='foe';
+else if(stage===5&&count.guard>count.ranger&&count.guard>count.golem)choice='brute';
+else if(stage===5&&count.ranger>count.golem&&count.ranger>=count.guard)choice='foe';
+else if(stage===5&&count.golem>=count.guard&&count.golem>0)choice='archer';
+else choice=own.ranger<own.guard+own.golem?'archer':'foe';
+if(enemyMana<defs[choice].cost)return null;
 }
 if(enemyMana<defs[choice].cost){
 if(enemyMana>=defs.archer.cost)choice='archer';
@@ -38,7 +53,7 @@ else return null}
 return choice}
 document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>summon(b.dataset.type,1)));
 document.getElementById('reset').addEventListener('click',reset);
-nextBtn.addEventListener('click',()=>{if(!ended||fort>0||stage>=3)return;stage++;reset()});
+nextBtn.addEventListener('click',()=>{if(!ended||fort>0||stage>=5)return;stage++;reset()});
 function update(dt){if(ended)return;elapsed+=dt;mana=Math.min(100,mana+7.2*dt);enemyMana=Math.min(100,enemyMana+7.2*dt);wave=1;spawnTimer-=dt;
 if(spawnTimer<=0){
 const choice=chooseEnemy();if(choice)summon(choice,-1);
@@ -69,8 +84,8 @@ u.x=Math.max(80,Math.min(880,nextX))}}
 units=units.filter(u=>u.hp>0);
 if(home<=0||fort<=0){ended=true;
 if(fort<=0){
-if(stage<3){unlockedStage=Math.max(unlockedStage,stage+1);try{localStorage.setItem('fortressLegendsUnlockedStage',String(unlockedStage))}catch(e){}nextBtn.style.display='block'}
-status.textContent=stage===3?'STAGE 3 クリア！現在実装済みの全ステージを制覇！':'STAGE '+stage+' クリア！次のステージへ進めます';
+if(stage<5){unlockedStage=Math.max(unlockedStage,stage+1);try{localStorage.setItem('fortressLegendsUnlockedStage',String(unlockedStage))}catch(e){}nextBtn.style.display='block'}
+status.textContent=stage===5?'STAGE 5 クリア！現在実装済みの全ステージを制覇！':'STAGE '+stage+' クリア！次のステージへ進めます';
 }else status.textContent='STAGE '+stage+' 敗北…編成を変えて再挑戦！'}
 else{status.textContent='CPUと対戦中：相手の編成を見て兵士を選ぼう'}}
 function bar(x,y,w,v,max,color){ctx.fillStyle='#253344';ctx.fillRect(x,y,w,8);ctx.fillStyle=color;ctx.fillRect(x,y,w*Math.max(0,Math.min(1,v/max)),8)}
